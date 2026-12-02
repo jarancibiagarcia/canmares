@@ -37,6 +37,8 @@ nav.scrolled { background: rgba(28,43,53,0.88); backdrop-filter: blur(16px); }
 .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
 .nav-links a:hover { color: white; }
 .nav-cta { background: white !important; color: var(--deep) !important; padding: 8px 20px; border-radius: 2px; font-weight: 500 !important; }
+.disclaimer { font-size:0.82rem; line-height:1.6; color:#6b5f4b; background:#f2ede6; border-left:3px solid var(--stone); padding:0.9rem 1.1rem; margin:-1rem 0 2rem; }
+.disclaimer-strip { text-align:center; font-size:0.78rem; letter-spacing:0.03em; color:#6b5f4b; background:#f2ede6; padding:1rem 1.5rem; border-bottom:1px solid #e4dccf; }
 .lang-switcher { display: flex; gap: 4px; align-items: center; margin-left: 1.5rem; }
 .lang-btn { width: 28px; height: 22px; border: 1px solid rgba(255,255,255,0.35); background: transparent; color: rgba(255,255,255,0.7); font-size: 0.62rem; font-family: var(--sans); font-weight: 600; letter-spacing: 0.05em; cursor: pointer; border-radius: 2px; transition: all 0.2s; display: flex; align-items: center; justify-content: center; padding: 0; text-transform: uppercase; }
 .lang-btn:hover { background: rgba(255,255,255,0.15); color: white; border-color: rgba(255,255,255,0.6); }
@@ -392,7 +394,7 @@ footer {
     <a href="#galeria" data-i18n="nav_fotos">Fotos</a>
     <a href="#disponibilidad" data-i18n="nav_disp">Disponibilidad</a>
     <a href="#normas" data-i18n="nav_casa">La casa</a>
-    <a href="#reservar" class="nav-cta" data-i18n="nav_reservar">Reservar</a>
+    <a href="#reservar" class="nav-cta" data-i18n="nav_reservar">Contacto</a>
     <div class="lang-switcher">
       <button class="lang-btn active" onclick="setLang('es')">ES</button>
       <button class="lang-btn" onclick="setLang('en')">EN</button>
@@ -416,7 +418,7 @@ footer {
     <h1 class="hero-title">Can Mares<br><em data-i18n="hero_subtitle">Villa privada</em></h1>
     <p class="hero-sub" data-i18n="hero_sub">Una casa diseñada con calma, frente al Mediterráneo. Para los tuyos, cuando quieran venir.</p>
     <div class="hero-actions">
-      <a href="#reservar" class="btn-primary" data-i18n="hero_cta1">Solicitar reserva</a>
+      <a href="#reservar" class="btn-primary" data-i18n="hero_cta1">Consultar fechas</a>
       <a href="#galeria" class="btn-outline" data-i18n="hero_cta2">Ver la villa</a>
     </div>
   </div>
@@ -451,6 +453,8 @@ footer {
   </div>
 </div>
 
+<div class="disclaimer-strip" data-i18n="disclaimer">Web privada sin fines comerciales. Can Mares es una casa familiar: no se alquila, no se cobra y no acepta reservas. Solo se comparte con amigos y familia.</div>
+
 <!-- GALERÍA -->
 <section class="gallery-section" id="galeria">
   <div class="gallery-inner">
@@ -484,7 +488,7 @@ footer {
   <div class="reveal">
     <p class="section-eyebrow" data-i18n="cal_eyebrow">Calendario</p>
     <h2 class="section-heading"><span data-i18n="cal_heading1">¿Cuándo</span><br><em data-i18n="cal_heading2">venís?</em></h2>
-    <p class="section-body" data-i18n="cal_body">Selecciona tus fechas de llegada y salida. Las fechas en rojo ya están reservadas. Javi confirma cada solicitud personalmente.</p>
+    <p class="section-body" data-i18n="cal_body">Mira qué fechas están libres. Las fechas en rojo ya están ocupadas. Si quieres venir, escribe a Javi y él te contesta personalmente.</p>
   </div>
   <div style="margin-top:3rem; display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start;" class="reveal">
     <div>
@@ -515,7 +519,7 @@ footer {
         <div class="date-box"><div class="dlbl" data-i18n="lbl_depart">Salida</div><div class="dval" id="d-end">—</div></div>
       </div>
       <div id="nights-display" style="display:none;font-family:var(--serif);font-size:1.4rem;font-weight:300;color:var(--sea);margin-bottom:2rem;"></div>
-      <a href="#reservar" class="btn-primary" style="display:inline-block;text-decoration:none" onclick="scrollToForm()" data-i18n="cal_continue">Continuar con la solicitud →</a>
+      <a href="#reservar" class="btn-primary" style="display:inline-block;text-decoration:none" onclick="scrollToForm()" data-i18n="cal_continue">Escribir a Javi →</a>
     </div>
   </div>
 </section>
@@ -550,8 +554,10 @@ footer {
     </div>
   </div>
   <div class="contact-form-wrap">
-    <p class="section-eyebrow" data-i18n="form_eyebrow">Solicitud de reserva</p>
+    <p class="section-eyebrow" data-i18n="form_eyebrow">Solo amigos y familia</p>
     <h2 class="section-heading" style="margin-bottom:2.5rem;"><span data-i18n="form_heading1">Cuéntanos</span><br><em data-i18n="form_heading2">cuándo venís</em></h2>
+
+    <p class="disclaimer" data-i18n="disclaimer">Web privada sin fines comerciales. Can Mares es una casa familiar: no se alquila, no se cobra y no acepta reservas. Solo se comparte con amigos y familia.</p>
 
     <div class="dates-display">
       <div class="date-box"><div class="dlbl" data-i18n="lbl_arrive">Llegada</div><div class="dval" id="d-start2">—</div></div>
@@ -584,10 +590,8 @@ footer {
       <label class="form-label" data-i18n="f_msg_label">Mensaje para Javi</label>
       <textarea class="form-textarea" id="f-msg" placeholder="¿Es para una ocasión especial? ¿Algo que necesitéis saber?" data-i18n-ph="f_msg_ph"></textarea>
     </div>
-    <button class="form-submit" onclick="submitReserva()" data-i18n="f_submit">Enviar solicitud → Javi os confirmará</button>
-    <div class="success-banner" id="success-msg" data-i18n="f_success">
-      ✓ Solicitud enviada. Javi revisará las fechas y os confirmará lo antes posible.
-    </div>
+    <button class="form-submit" onclick="submitReserva()" data-i18n="f_submit">Enviar mensaje a Javi →</button>
+    <div class="success-banner" id="success-msg" data-i18n="f_success">✓ Mensaje enviado. Javi te contestará lo antes posible.</div>
 
     <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid #eee;">
       <p style="font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:#aaa;margin-bottom:1rem;">Contacto directo</p>
@@ -605,7 +609,7 @@ footer {
 
 <footer>
   <span class="footer-brand">Can Mares · Mallorca</span>
-  <span class="footer-note">Villa privada · Solo amigos y familia · {}</span>
+  <span class="footer-note" data-i18n="footer">Casa familiar privada · Sin fines comerciales · No se alquila</span>
 </footer>
 
 <!-- LIGHTBOX -->
@@ -763,27 +767,26 @@ const obs = new IntersectionObserver(entries => {
 reveals.forEach(r => obs.observe(r));
 
 // ── FOOTER YEAR ──
-document.querySelector('footer .footer-note').textContent =
-  'Villa privada · Solo amigos y familia · ' + new Date().getFullYear();
+
 
 // ── LANGUAGE SWITCHER ──
 const TRANSLATIONS = {
   es: {
-    nav_fotos:'Fotos', nav_disp:'Disponibilidad', nav_casa:'La casa', nav_reservar:'Reservar',
+    disclaimer:'Web privada sin fines comerciales. Can Mares es una casa familiar: no se alquila, no se cobra y no acepta reservas. Solo se comparte con amigos y familia.', footer:'Casa familiar privada · Sin fines comerciales · No se alquila', nav_fotos:'Fotos', nav_disp:'Disponibilidad', nav_casa:'La casa', nav_reservar:'Contacto',
     hero_eyebrow:'Primera línea de mar · Mallorca', hero_subtitle:'Villa privada',
     hero_sub:'Una casa diseñada con calma, frente al Mediterráneo. Para los tuyos, cuando quieran venir.',
-    hero_cta1:'Solicitar reserva', hero_cta2:'Ver la villa', scroll_hint:'Descubre',
+    hero_cta1:'Consultar fechas', hero_cta2:'Ver la villa', scroll_hint:'Descubre',
     feat1_label:'Dormitorios', feat1_desc:'Cada uno con su carácter',
     feat2_label:'Personas', feat2_desc:'Capacidad máxima',
     feat3_label:'Del mar', feat3_desc:'Acceso directo a la cala',
     feat4_label:'Vistas', feat4_desc:'Mediterráneo abierto',
     gal_eyebrow:'La villa', gal_heading:'una historia', gal_hint:'Haz clic en cualquier imagen para ampliarla',
     cal_eyebrow:'Calendario', cal_heading1:'¿Cuándo', cal_heading2:'venís?',
-    cal_body:'Selecciona tus fechas de llegada y salida. Las fechas en rojo ya están reservadas. Javi confirma cada solicitud personalmente.',
+    cal_body:'Mira qué fechas están libres. Las fechas en rojo ya están ocupadas. Si quieres venir, escribe a Javi y él te contesta personalmente.',
     cal_prev:'← Anterior', cal_next:'Siguiente →',
     leg_sel:'Seleccionado', leg_stay:'Tu estancia', leg_occ:'Ocupado',
     cal_instruction:'Selecciona primero la llegada, luego la salida.',
-    lbl_arrive:'Llegada', lbl_depart:'Salida', cal_continue:'Continuar con la solicitud →',
+    lbl_arrive:'Llegada', lbl_depart:'Salida', cal_continue:'Escribir a Javi →',
     rules_eyebrow:'Información', rules_heading1:'La casa', rules_heading2:'y sus normas',
     r1t:'Check-in / Check-out', r1d:'Llegada desde las 16:00 · Salida antes de las 11:00',
     r2t:'Capacidad', r2d:'Máximo 8 personas. Sin fiestas ni eventos masivos',
@@ -793,7 +796,7 @@ const TRANSLATIONS = {
     r6t:'Acceso al mar', r6d:'Cuidado con los escalones. Precaución de noche',
     r7t:'Silencio nocturno', r7d:'Respetar el descanso de los vecinos a partir de las 23:00',
     r8t:'Seguridad', r8d:'Cerrar siempre puertas y ventanas al salir de la villa',
-    form_eyebrow:'Solicitud de reserva', form_heading1:'Cuéntanos', form_heading2:'cuándo venís',
+    form_eyebrow:'Solo amigos y familia', form_heading1:'Cuéntanos', form_heading2:'cuándo venís',
     form_dates_hint:'← Selecciona las fechas en el calendario de arriba',
     f_name_label:'Tu nombre *', f_name_ph:'María García',
     f_pax_label:'Personas *', f_pax_opt0:'Selecciona...', f_pax_opt1:'1 persona',
@@ -801,30 +804,30 @@ const TRANSLATIONS = {
     f_pax_opt5:'5 personas', f_pax_opt6:'6 personas', f_pax_opt7:'7 personas', f_pax_opt8:'8 personas',
     f_tel_label:'WhatsApp o teléfono',
     f_msg_label:'Mensaje para Javi', f_msg_ph:'¿Es para una ocasión especial? ¿Algo que necesitéis saber?',
-    f_submit:'Enviar solicitud → Javi os confirmará',
-    f_success:'✓ Solicitud enviada. Javi revisará las fechas y os confirmará lo antes posible.',
+    f_submit:'Enviar mensaje a Javi →',
+    f_success:'✓ Mensaje enviado. Javi te contestará lo antes posible.',
     months:['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],
     nights_one:'noche', nights_other:'noches',
-    wa_hello:'Hola Javi! Quiero reservar Can Mares:\n\nNombre:', wa_arrive:'Llegada:',
+    wa_hello:'Hola Javi! Me gustaría ir a Can Mares:\n\nNombre:', wa_arrive:'Llegada:',
     wa_depart:'Salida:', wa_nights:'Noches:', wa_persons:'Personas:', wa_tel:'Tel:', wa_msg:'Mensaje:',
     alert_name:'Introduce tu nombre.', alert_pax:'Selecciona el número de personas.', alert_dates:'Selecciona las fechas en el calendario.'
   },
   en: {
-    nav_fotos:'Photos', nav_disp:'Availability', nav_casa:'The house', nav_reservar:'Book',
+    disclaimer:'Private, non-commercial website. Can Mares is a family home: it is not rented out, nothing is charged and no bookings are accepted. It is only shared with friends and family.', footer:'Private family home · Non-commercial · Not for rent', nav_fotos:'Photos', nav_disp:'Availability', nav_casa:'The house', nav_reservar:'Contact',
     hero_eyebrow:'Seafront · Mallorca', hero_subtitle:'Private villa',
     hero_sub:'A home designed with calm, facing the Mediterranean. For your loved ones, whenever they want to come.',
-    hero_cta1:'Request a booking', hero_cta2:'See the villa', scroll_hint:'Discover',
+    hero_cta1:'Check dates', hero_cta2:'See the villa', scroll_hint:'Discover',
     feat1_label:'Bedrooms', feat1_desc:'Each with its own character',
     feat2_label:'Guests', feat2_desc:'Maximum capacity',
     feat3_label:'From the sea', feat3_desc:'Direct access to the cove',
     feat4_label:'Views', feat4_desc:'Open Mediterranean',
     gal_eyebrow:'The villa', gal_heading:'a story', gal_hint:'Click any image to enlarge',
     cal_eyebrow:'Calendar', cal_heading1:'When are', cal_heading2:'you coming?',
-    cal_body:'Select your arrival and departure dates. Red dates are already booked. Javi confirms each request personally.',
+    cal_body:'See which dates are free. Red dates are already taken. If you would like to come, write to Javi and he will reply personally.',
     cal_prev:'← Previous', cal_next:'Next →',
-    leg_sel:'Selected', leg_stay:'Your stay', leg_occ:'Booked',
+    leg_sel:'Selected', leg_stay:'Your stay', leg_occ:'Taken',
     cal_instruction:'Select arrival first, then departure.',
-    lbl_arrive:'Arrival', lbl_depart:'Departure', cal_continue:'Continue with the request →',
+    lbl_arrive:'Arrival', lbl_depart:'Departure', cal_continue:'Write to Javi →',
     rules_eyebrow:'Information', rules_heading1:'The house', rules_heading2:'rules',
     r1t:'Check-in / Check-out', r1d:'Arrival from 16:00 · Departure before 11:00',
     r2t:'Capacity', r2d:'Maximum 8 guests. No parties or large events',
@@ -834,7 +837,7 @@ const TRANSLATIONS = {
     r6t:'Sea access', r6d:'Mind the steps. Be careful at night',
     r7t:'Quiet hours', r7d:'Respect neighbours from 23:00',
     r8t:'Security', r8d:'Always lock doors and windows when leaving',
-    form_eyebrow:'Booking request', form_heading1:'Tell us', form_heading2:'when you\'re coming',
+    form_eyebrow:'Friends & family only', form_heading1:'Tell us', form_heading2:'when you\'re coming',
     form_dates_hint:'← Select dates in the calendar above',
     f_name_label:'Your name *', f_name_ph:'John Smith',
     f_pax_label:'Guests *', f_pax_opt0:'Select...', f_pax_opt1:'1 guest',
@@ -842,30 +845,30 @@ const TRANSLATIONS = {
     f_pax_opt5:'5 guests', f_pax_opt6:'6 guests', f_pax_opt7:'7 guests', f_pax_opt8:'8 guests',
     f_tel_label:'WhatsApp or phone',
     f_msg_label:'Message for Javi', f_msg_ph:'Is it a special occasion? Anything we should know?',
-    f_submit:'Send request → Javi will confirm',
-    f_success:'✓ Request sent. Javi will review the dates and confirm as soon as possible.',
+    f_submit:'Send message to Javi →',
+    f_success:'✓ Message sent. Javi will reply as soon as possible.',
     months:['January','February','March','April','May','June','July','August','September','October','November','December'],
     nights_one:'night', nights_other:'nights',
-    wa_hello:'Hi Javi! I want to book Can Mares:\n\nName:', wa_arrive:'Arrival:',
+    wa_hello:'Hi Javi! I would like to come to Can Mares:\n\nName:', wa_arrive:'Arrival:',
     wa_depart:'Departure:', wa_nights:'Nights:', wa_persons:'Guests:', wa_tel:'Phone:', wa_msg:'Message:',
     alert_name:'Please enter your name.', alert_pax:'Please select the number of guests.', alert_dates:'Please select dates in the calendar.'
   },
   de: {
-    nav_fotos:'Fotos', nav_disp:'Verfügbarkeit', nav_casa:'Das Haus', nav_reservar:'Buchen',
+    disclaimer:'Private, nicht-kommerzielle Website. Can Mares ist ein Familienhaus: Es wird nicht vermietet, es wird nichts berechnet und es werden keine Buchungen angenommen. Es wird nur mit Freunden und Familie geteilt.', footer:'Privates Familienhaus · Nicht kommerziell · Keine Vermietung', nav_fotos:'Fotos', nav_disp:'Verfügbarkeit', nav_casa:'Das Haus', nav_reservar:'Kontakt',
     hero_eyebrow:'Erste Meeresreihe · Mallorca', hero_subtitle:'Private Villa',
     hero_sub:'Ein ruhig gestaltetes Zuhause am Mittelmeer. Für Ihre Liebsten, wann immer sie kommen möchten.',
-    hero_cta1:'Anfrage senden', hero_cta2:'Villa ansehen', scroll_hint:'Entdecken',
+    hero_cta1:'Termine ansehen', hero_cta2:'Villa ansehen', scroll_hint:'Entdecken',
     feat1_label:'Schlafzimmer', feat1_desc:'Jedes mit eigenem Charakter',
     feat2_label:'Personen', feat2_desc:'Maximale Kapazität',
     feat3_label:'Vom Meer', feat3_desc:'Direkter Zugang zur Bucht',
     feat4_label:'Aussicht', feat4_desc:'Offenes Mittelmeer',
     gal_eyebrow:'Die Villa', gal_heading:'eine Geschichte', gal_hint:'Klicken Sie auf ein Bild zum Vergrößern',
     cal_eyebrow:'Kalender', cal_heading1:'Wann', cal_heading2:'kommen Sie?',
-    cal_body:'Wählen Sie An- und Abreisedaten. Rote Daten sind bereits belegt. Javi bestätigt jede Anfrage persönlich.',
+    cal_body:'Sehen Sie, welche Tage frei sind. Rote Tage sind bereits belegt. Wenn Sie kommen möchten, schreiben Sie Javi – er antwortet persönlich.',
     cal_prev:'← Zurück', cal_next:'Weiter →',
     leg_sel:'Ausgewählt', leg_stay:'Ihr Aufenthalt', leg_occ:'Belegt',
     cal_instruction:'Zuerst Anreise, dann Abreise wählen.',
-    lbl_arrive:'Anreise', lbl_depart:'Abreise', cal_continue:'Weiter zur Anfrage →',
+    lbl_arrive:'Anreise', lbl_depart:'Abreise', cal_continue:'Javi schreiben →',
     rules_eyebrow:'Information', rules_heading1:'Das Haus', rules_heading2:'und seine Regeln',
     r1t:'Check-in / Check-out', r1d:'Anreise ab 16:00 · Abreise vor 11:00',
     r2t:'Kapazität', r2d:'Maximal 8 Personen. Keine Partys oder große Veranstaltungen',
@@ -875,7 +878,7 @@ const TRANSLATIONS = {
     r6t:'Meereszugang', r6d:'Vorsicht an den Stufen. Besondere Vorsicht nachts',
     r7t:'Nachtruhe', r7d:'Nachtruhe ab 23:00 Uhr einhalten',
     r8t:'Sicherheit', r8d:'Türen und Fenster beim Verlassen immer abschließen',
-    form_eyebrow:'Buchungsanfrage', form_heading1:'Erzählen Sie uns,', form_heading2:'wann Sie kommen',
+    form_eyebrow:'Nur Freunde & Familie', form_heading1:'Erzählen Sie uns,', form_heading2:'wann Sie kommen',
     form_dates_hint:'← Wählen Sie Daten im Kalender oben',
     f_name_label:'Ihr Name *', f_name_ph:'Hans Müller',
     f_pax_label:'Personen *', f_pax_opt0:'Auswählen...', f_pax_opt1:'1 Person',
@@ -883,30 +886,30 @@ const TRANSLATIONS = {
     f_pax_opt5:'5 Personen', f_pax_opt6:'6 Personen', f_pax_opt7:'7 Personen', f_pax_opt8:'8 Personen',
     f_tel_label:'WhatsApp oder Telefon',
     f_msg_label:'Nachricht an Javi', f_msg_ph:'Ist es ein besonderer Anlass? Etwas, das wir wissen sollten?',
-    f_submit:'Anfrage senden → Javi wird bestätigen',
-    f_success:'✓ Anfrage gesendet. Javi prüft die Daten und bestätigt so bald wie möglich.',
+    f_submit:'Nachricht an Javi senden →',
+    f_success:'✓ Nachricht gesendet. Javi antwortet so bald wie möglich.',
     months:['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],
     nights_one:'Nacht', nights_other:'Nächte',
-    wa_hello:'Hallo Javi! Ich möchte Can Mares buchen:\n\nName:', wa_arrive:'Anreise:',
+    wa_hello:'Hallo Javi! Ich würde gerne nach Can Mares kommen:\n\nName:', wa_arrive:'Anreise:',
     wa_depart:'Abreise:', wa_nights:'Nächte:', wa_persons:'Personen:', wa_tel:'Tel:', wa_msg:'Nachricht:',
     alert_name:'Bitte geben Sie Ihren Namen ein.', alert_pax:'Bitte wählen Sie die Personenzahl.', alert_dates:'Bitte wählen Sie Daten im Kalender.'
   },
   fr: {
-    nav_fotos:'Photos', nav_disp:'Disponibilité', nav_casa:'La maison', nav_reservar:'Réserver',
+    disclaimer:'Site privé sans but commercial. Can Mares est une maison familiale : elle n\'est pas louée, rien n\'est facturé et aucune réservation n\'est acceptée. Elle est uniquement partagée avec les amis et la famille.', footer:'Maison familiale privée · Sans but commercial · Pas de location', nav_fotos:'Photos', nav_disp:'Disponibilité', nav_casa:'La maison', nav_reservar:'Contact',
     hero_eyebrow:'Bord de mer · Majorque', hero_subtitle:'Villa privée',
     hero_sub:'Une maison conçue dans la sérénité, face à la Méditerranée. Pour vos proches, quand ils veulent venir.',
-    hero_cta1:'Demander une réservation', hero_cta2:'Voir la villa', scroll_hint:'Découvrir',
+    hero_cta1:'Voir les dates', hero_cta2:'Voir la villa', scroll_hint:'Découvrir',
     feat1_label:'Chambres', feat1_desc:'Chacune avec son caractère',
     feat2_label:'Personnes', feat2_desc:'Capacité maximale',
     feat3_label:'De la mer', feat3_desc:'Accès direct à la crique',
     feat4_label:'Vues', feat4_desc:'Méditerranée ouverte',
     gal_eyebrow:'La villa', gal_heading:'une histoire', gal_hint:'Cliquez sur une image pour l\'agrandir',
     cal_eyebrow:'Calendrier', cal_heading1:'Quand', cal_heading2:'venez-vous?',
-    cal_body:'Sélectionnez vos dates d\'arrivée et de départ. Les dates en rouge sont déjà réservées. Javi confirme chaque demande personnellement.',
+    cal_body:'Consultez les dates libres. Les dates en rouge sont déjà prises. Si vous souhaitez venir, écrivez à Javi, il vous répondra personnellement.',
     cal_prev:'← Précédent', cal_next:'Suivant →',
     leg_sel:'Sélectionné', leg_stay:'Votre séjour', leg_occ:'Occupé',
     cal_instruction:'Sélectionnez d\'abord l\'arrivée, puis le départ.',
-    lbl_arrive:'Arrivée', lbl_depart:'Départ', cal_continue:'Continuer la demande →',
+    lbl_arrive:'Arrivée', lbl_depart:'Départ', cal_continue:'Écrire à Javi →',
     rules_eyebrow:'Information', rules_heading1:'La maison', rules_heading2:'et ses règles',
     r1t:'Check-in / Check-out', r1d:'Arrivée à partir de 16h00 · Départ avant 11h00',
     r2t:'Capacité', r2d:'Maximum 8 personnes. Pas de fêtes ni d\'événements',
@@ -916,7 +919,7 @@ const TRANSLATIONS = {
     r6t:'Accès à la mer', r6d:'Attention aux marches. Prudence la nuit',
     r7t:'Silence nocturne', r7d:'Respecter le repos des voisins à partir de 23h00',
     r8t:'Sécurité', r8d:'Toujours fermer portes et fenêtres en partant',
-    form_eyebrow:'Demande de réservation', form_heading1:'Dites-nous', form_heading2:'quand vous venez',
+    form_eyebrow:'Amis et famille uniquement', form_heading1:'Dites-nous', form_heading2:'quand vous venez',
     form_dates_hint:'← Sélectionnez les dates dans le calendrier ci-dessus',
     f_name_label:'Votre nom *', f_name_ph:'Marie Dupont',
     f_pax_label:'Personnes *', f_pax_opt0:'Sélectionner...', f_pax_opt1:'1 personne',
@@ -924,11 +927,11 @@ const TRANSLATIONS = {
     f_pax_opt5:'5 personnes', f_pax_opt6:'6 personnes', f_pax_opt7:'7 personnes', f_pax_opt8:'8 personnes',
     f_tel_label:'WhatsApp ou téléphone',
     f_msg_label:'Message pour Javi', f_msg_ph:'C\'est une occasion spéciale? Quelque chose à savoir?',
-    f_submit:'Envoyer la demande → Javi confirmera',
-    f_success:'✓ Demande envoyée. Javi examinera les dates et confirmera dès que possible.',
+    f_submit:'Envoyer un message à Javi →',
+    f_success:'✓ Message envoyé. Javi vous répondra dès que possible.',
     months:['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'],
     nights_one:'nuit', nights_other:'nuits',
-    wa_hello:'Bonjour Javi! Je veux réserver Can Mares:\n\nNom:', wa_arrive:'Arrivée:',
+    wa_hello:'Bonjour Javi ! J\'aimerais venir à Can Mares :\n\nNom :', wa_arrive:'Arrivée:',
     wa_depart:'Départ:', wa_nights:'Nuits:', wa_persons:'Personnes:', wa_tel:'Tél:', wa_msg:'Message:',
     alert_name:'Veuillez entrer votre nom.', alert_pax:'Veuillez sélectionner le nombre de personnes.', alert_dates:'Veuillez sélectionner les dates dans le calendrier.'
   }
