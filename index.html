@@ -386,6 +386,41 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .hero-slide, .gphoto img, .reveal { transition: none !important; animation: none !important; }
 }
+/* ── AMBIENTE: olas, ahora en Mallorca, sonido del mar ── */
+.hero-waves { position:absolute; left:0; right:0; bottom:0; height:110px; z-index:2; pointer-events:none; overflow:hidden; }
+.hero-waves svg { position:absolute; bottom:0; left:0; width:200%; height:100%; }
+.hero-waves .w1 { animation: waveslide 18s linear infinite; opacity:.18; }
+.hero-waves .w2 { animation: waveslide 26s linear infinite reverse; opacity:.12; bottom:-8px; }
+.hero-waves .w3 { animation: waveslide 34s linear infinite; opacity:.08; bottom:-16px; }
+@keyframes waveslide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.live-now { position:absolute; top:88px; right:3rem; z-index:3; display:flex; gap:1.4rem; align-items:center;
+  padding:.65rem 1.1rem; border:1px solid rgba(255,255,255,.22); border-radius:2px;
+  background:rgba(28,43,53,.28); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  color:rgba(255,255,255,.9); font-family:var(--sans); opacity:0; transition:opacity 1s ease; }
+.live-now.ready { opacity:1; }
+.live-now .ln-title { font-size:.6rem; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.6); }
+.live-now .ln-item { display:flex; flex-direction:column; align-items:center; gap:2px; }
+.live-now .ln-val { font-family:var(--serif); font-size:1.15rem; font-weight:300; line-height:1; }
+.live-now .ln-lbl { font-size:.55rem; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.55); }
+.live-now .ln-sep { width:1px; height:26px; background:rgba(255,255,255,.2); }
+.sea-sound { position:fixed; right:1.5rem; bottom:1.5rem; z-index:90; display:flex; align-items:center; gap:.6rem;
+  height:44px; padding:0 1rem 0 .85rem; border-radius:22px; border:1px solid rgba(28,43,53,.15);
+  background:rgba(255,255,255,.88); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  color:var(--deep); font-family:var(--sans); font-size:.68rem; letter-spacing:.12em; text-transform:uppercase;
+  cursor:pointer; box-shadow:0 6px 24px rgba(28,43,53,.12); transition:background .3s, color .3s; }
+.sea-sound:hover { background:white; }
+.sea-sound.on { background:var(--deep); color:white; border-color:var(--deep); }
+.sea-sound .bars { display:flex; align-items:flex-end; gap:2px; height:14px; }
+.sea-sound .bars i { display:block; width:2px; height:4px; background:currentColor; border-radius:1px; }
+.sea-sound.on .bars i { animation: seabar 1.6s ease-in-out infinite; }
+.sea-sound.on .bars i:nth-child(2) { animation-delay:.2s; } .sea-sound.on .bars i:nth-child(3) { animation-delay:.4s; } .sea-sound.on .bars i:nth-child(4) { animation-delay:.6s; }
+@keyframes seabar { 0%,100% { height:4px; } 50% { height:14px; } }
+@media (max-width: 900px) {
+  .live-now { top:76px; right:1rem; left:1rem; justify-content:space-between; gap:.6rem; padding:.55rem .8rem; }
+  .live-now .ln-title { display:none; }
+  .sea-sound .ss-lbl { display:none; } .sea-sound { padding:0 .85rem; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-waves svg, .sea-sound.on .bars i { animation:none !important; } }
 </style>
 </head>
 <body>
@@ -424,6 +459,21 @@ footer {
       <a href="#reservar" class="btn-primary" data-i18n="hero_cta1">Consultar fechas</a>
       <a href="#galeria" class="btn-outline" data-i18n="hero_cta2">Ver la villa</a>
     </div>
+  </div>
+  <div class="hero-waves" aria-hidden="true">
+    <svg class="w1" viewBox="0 0 2880 110" preserveAspectRatio="none"><path fill="#fff" d="M0 60 C240 20 480 100 720 60 S1200 20 1440 60 S1920 100 2160 60 S2640 20 2880 60 V110 H0 Z"/></svg>
+    <svg class="w2" viewBox="0 0 2880 110" preserveAspectRatio="none"><path fill="#fff" d="M0 70 C180 40 540 100 720 70 S1260 40 1440 70 S1980 100 2160 70 S2700 40 2880 70 V110 H0 Z"/></svg>
+    <svg class="w3" viewBox="0 0 2880 110" preserveAspectRatio="none"><path fill="#fff" d="M0 80 C300 55 420 105 720 80 S1140 55 1440 80 S1860 105 2160 80 S2580 55 2880 80 V110 H0 Z"/></svg>
+  </div>
+  <div class="live-now" id="live-now" aria-live="polite">
+    <span class="ln-title" data-i18n="ln_title">Ahora en Mallorca</span>
+    <div class="ln-item"><span class="ln-val" id="ln-time">--:--</span><span class="ln-lbl" data-i18n="ln_time">Hora</span></div>
+    <div class="ln-sep"></div>
+    <div class="ln-item"><span class="ln-val" id="ln-air">--°</span><span class="ln-lbl" data-i18n="ln_air">Aire</span></div>
+    <div class="ln-sep"></div>
+    <div class="ln-item"><span class="ln-val" id="ln-sea">--°</span><span class="ln-lbl" data-i18n="ln_sea">Mar</span></div>
+    <div class="ln-sep"></div>
+    <div class="ln-item"><span class="ln-val" id="ln-sun">--:--</span><span class="ln-lbl" data-i18n="ln_sun">Atardecer</span></div>
   </div>
   <div class="hero-dots" id="hero-dots"></div>
   <div class="scroll-hint">
@@ -601,6 +651,12 @@ footer {
   <span class="footer-brand">Can Mares · Mallorca</span>
   <span class="footer-note" data-i18n="footer">Casa familiar privada · Sin fines comerciales · No se alquila</span>
 </footer>
+
+<!-- SONIDO DEL MAR -->
+<button class="sea-sound" id="sea-sound" onclick="toggleSea()" aria-pressed="false">
+  <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span class="ss-lbl" data-i18n="ss_off">Sonido del mar</span>
+</button>
 
 <!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox">
@@ -1076,6 +1132,82 @@ function onDateInput(el) {
   else if (selS && selE && rangeHasOccupied(selS, selE)) { alert(t.alert_occ); selE = null; }
   if (selS) { vy = selS.getFullYear(); vm = selS.getMonth(); }
   updateDates(); renderCal();
+}
+
+// ── AMBIENTE: textos en 4 idiomas ──
+Object.assign(TRANSLATIONS.es, { ln_title:'Ahora en Mallorca', ln_time:'Hora', ln_air:'Aire', ln_sea:'Mar', ln_sun:'Atardecer', ss_off:'Sonido del mar', ss_on:'Silenciar' });
+Object.assign(TRANSLATIONS.en, { ln_title:'Now in Mallorca', ln_time:'Time', ln_air:'Air', ln_sea:'Sea', ln_sun:'Sunset', ss_off:'Sound of the sea', ss_on:'Mute' });
+Object.assign(TRANSLATIONS.de, { ln_title:'Jetzt auf Mallorca', ln_time:'Uhrzeit', ln_air:'Luft', ln_sea:'Meer', ln_sun:'Sonnenuntergang', ss_off:'Meeresrauschen', ss_on:'Stumm' });
+Object.assign(TRANSLATIONS.fr, { ln_title:'En ce moment à Majorque', ln_time:'Heure', ln_air:'Air', ln_sea:'Mer', ln_sun:'Coucher du soleil', ss_off:'Bruit de la mer', ss_on:'Couper le son' });
+
+// ── AHORA EN MALLORCA (hora local + Open-Meteo, sin clave) ──
+const LAT = 39.57, LON = 2.65;
+function lnClock() {
+  try { document.getElementById('ln-time').textContent = new Intl.DateTimeFormat('es-ES', { hour:'2-digit', minute:'2-digit', timeZone:'Europe/Madrid' }).format(new Date()); } catch (e) {}
+}
+async function lnWeather() {
+  const box = document.getElementById('live-now');
+  try {
+    const [w, m] = await Promise.all([
+      fetch(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m&daily=sunset&timezone=Europe%2FMadrid&forecast_days=1`).then(r => r.json()),
+      fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=39.5&longitude=2.62&current=sea_surface_temperature&timezone=Europe%2FMadrid`).then(r => r.json()).catch(() => ({}))
+    ]);
+    if (w.current) document.getElementById('ln-air').textContent = Math.round(w.current.temperature_2m) + '°';
+    if (m.current && m.current.sea_surface_temperature != null) document.getElementById('ln-sea').textContent = Math.round(m.current.sea_surface_temperature) + '°';
+    if (w.daily && w.daily.sunset) document.getElementById('ln-sun').textContent = w.daily.sunset[0].slice(11, 16);
+  } catch (e) {}
+  lnClock(); box.classList.add('ready');
+}
+lnClock(); setInterval(lnClock, 30000);
+lnWeather(); setInterval(lnWeather, 15 * 60 * 1000);
+
+// ── SONIDO DEL MAR (generado en el navegador, sin archivos) ──
+let seaCtx = null, seaGain = null, seaOn = false;
+function buildSea() {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const len = ctx.sampleRate * 4, buf = ctx.createBuffer(2, len, ctx.sampleRate);
+  for (let c = 0; c < 2; c++) {
+    const d = buf.getChannelData(c); let last = 0;
+    for (let i = 0; i < len; i++) { const white = Math.random() * 2 - 1; last = (last + 0.02 * white) / 1.02; d[i] = last * 3.5; }
+  }
+  const master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+  // capa grave: el cuerpo de la ola
+  const body = ctx.createBufferSource(); body.buffer = buf; body.loop = true;
+  const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 500;
+  const swell = ctx.createGain(); swell.gain.value = 0.55;
+  const lfo = ctx.createOscillator(); lfo.frequency.value = 0.09;
+  const lfoAmt = ctx.createGain(); lfoAmt.gain.value = 0.4;
+  lfo.connect(lfoAmt).connect(swell.gain);
+  body.connect(lp).connect(swell).connect(master);
+  // capa aguda: la espuma al romper
+  const foam = ctx.createBufferSource(); foam.buffer = buf; foam.loop = true; foam.playbackRate.value = 1.7;
+  const hp = ctx.createBiquadFilter(); hp.type = 'bandpass'; hp.frequency.value = 2400; hp.Q.value = 0.6;
+  const fg = ctx.createGain(); fg.gain.value = 0.08;
+  const lfo2 = ctx.createOscillator(); lfo2.frequency.value = 0.09; lfo2.type = 'sine';
+  const lfo2Amt = ctx.createGain(); lfo2Amt.gain.value = 0.08;
+  lfo2.connect(lfo2Amt).connect(fg.gain);
+  foam.connect(hp).connect(fg).connect(master);
+  [body, foam, lfo, lfo2].forEach(n => n.start());
+  seaCtx = ctx; seaGain = master;
+}
+function setSeaLabel() {
+  const b = document.getElementById('sea-sound'); const l = b.querySelector('.ss-lbl');
+  const key = seaOn ? 'ss_on' : 'ss_off';
+  l.setAttribute('data-i18n', key); l.textContent = TRANSLATIONS[currentLang][key];
+  b.classList.toggle('on', seaOn); b.setAttribute('aria-pressed', String(seaOn));
+}
+function toggleSea() {
+  try {
+    if (!seaCtx) buildSea();
+    seaOn = !seaOn;
+    if (seaOn) seaCtx.resume();
+    const now = seaCtx.currentTime;
+    seaGain.gain.cancelScheduledValues(now);
+    seaGain.gain.setValueAtTime(seaGain.gain.value, now);
+    seaGain.gain.linearRampToValueAtTime(seaOn ? 0.35 : 0, now + (seaOn ? 2.5 : 0.8));
+    if (!seaOn) setTimeout(() => { if (!seaOn) seaCtx.suspend(); }, 900);
+  } catch (e) { seaOn = false; }
+  setSeaLabel();
 }
 
 // Initialize calendar with language support
