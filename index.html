@@ -287,6 +287,9 @@ nav.scrolled { background: rgba(28,43,53,0.88); backdrop-filter: blur(16px); }
   background: var(--sand); padding: 12px 16px; border-radius: 2px;
 }
 .date-box .dlbl { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: #999; margin-bottom: 4px; }
+.date-input { width:100%; border:none; background:transparent; padding:0; cursor:pointer; outline:none; }
+.date-input::-webkit-calendar-picker-indicator { cursor:pointer; opacity:0.6; }
+.date-box:focus-within { box-shadow: 0 0 0 1px var(--sea); }
 .date-box .dval { font-family: var(--serif); font-size: 1rem; color: var(--ink); }
 .form-submit {
   width: 100%; background: var(--deep); color: white;
@@ -512,11 +515,11 @@ footer {
     </div>
     <div style="padding-top:1rem;">
       <p style="font-family:var(--serif);font-size:1.1rem;font-weight:300;color:#888;margin-bottom:2rem;line-height:1.8;">
-        <span data-i18n="cal_instruction">Selecciona primero la llegada, luego la salida.</span>
+        <span data-i18n="cal_instruction">Pulsa la llegada y luego la salida, o escribe las fechas abajo.</span>
       </p>
       <div class="dates-display">
-        <div class="date-box"><div class="dlbl" data-i18n="lbl_arrive">Llegada</div><div class="dval" id="d-start">—</div></div>
-        <div class="date-box"><div class="dlbl" data-i18n="lbl_depart">Salida</div><div class="dval" id="d-end">—</div></div>
+        <div class="date-box"><div class="dlbl" data-i18n="lbl_arrive">Llegada</div><input type="date" class="dval date-input" id="d-start" onchange="onDateInput(this)"></div>
+        <div class="date-box"><div class="dlbl" data-i18n="lbl_depart">Salida</div><input type="date" class="dval date-input" id="d-end" onchange="onDateInput(this)"></div>
       </div>
       <div id="nights-display" style="display:none;font-family:var(--serif);font-size:1.4rem;font-weight:300;color:var(--sea);margin-bottom:2rem;"></div>
       <a href="#reservar" class="btn-primary" style="display:inline-block;text-decoration:none" onclick="scrollToForm()" data-i18n="cal_continue">Escribir a Javi →</a>
@@ -559,11 +562,11 @@ footer {
     <p class="disclaimer" data-i18n="disclaimer">Web privada sin fines comerciales. Can Mares es una casa familiar: no se alquila, no se cobra y no acepta reservas. Solo se comparte con amigos y familia.</p>
 
     <div class="dates-display">
-      <div class="date-box"><div class="dlbl" data-i18n="lbl_arrive">Llegada</div><div class="dval" id="d-start2">—</div></div>
-      <div class="date-box"><div class="dlbl" data-i18n="lbl_depart">Salida</div><div class="dval" id="d-end2">—</div></div>
+      <div class="date-box"><div class="dlbl" data-i18n="lbl_arrive">Llegada</div><input type="date" class="dval date-input" id="d-start2" onchange="onDateInput(this)"></div>
+      <div class="date-box"><div class="dlbl" data-i18n="lbl_depart">Salida</div><input type="date" class="dval date-input" id="d-end2" onchange="onDateInput(this)"></div>
     </div>
     <p style="font-size:0.78rem;color:#aaa;margin-top:-1rem;margin-bottom:2rem;">
-      <span data-i18n="form_dates_hint">← Selecciona las fechas en el calendario de arriba</span>
+      <span data-i18n="form_dates_hint">Elige las fechas aquí o en el calendario</span>
     </p>
 
     <div class="form-2col">
@@ -689,7 +692,7 @@ const occupied = new Set([
   '2026-08-06','2026-08-07','2026-08-08','2026-08-09','2026-08-10',
 ]);
 
-const toKey = d => d.toISOString().slice(0,10);
+const toKey = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const fmt = d => d ? d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear() : '—';
 
 function renderCal() {
@@ -717,16 +720,13 @@ function renderCal() {
 
 function selectDay(date) {
   if(picking==='start'||selE) { selS=date; selE=null; picking='end'; }
-  else { if(date<selS){selE=selS;selS=date;}else{selE=date;} picking='start'; }
+  else { if(date<selS){selE=selS;selS=date;}else{selE=date;} picking='start';
+    if (rangeHasOccupied(selS, selE)) { alert(TRANSLATIONS[currentLang].alert_occ); selS=date; selE=null; picking='end'; } }
   updateDates(); renderCal();
 }
 
 function updateDates() {
-  const s=fmt(selS), e=fmt(selE);
-  document.getElementById('d-start').textContent=s;
-  document.getElementById('d-end').textContent=e;
-  document.getElementById('d-start2').textContent=s;
-  document.getElementById('d-end2').textContent=e;
+
   const nd = document.getElementById('nights-display');
   if(selS&&selE) {
     const nights = Math.round((selE-selS)/(1000*60*60*24));
@@ -768,7 +768,7 @@ const TRANSLATIONS = {
     cal_body:'Mira qué fechas están libres. Las fechas en rojo ya están ocupadas. Si quieres venir, escribe a Javi y él te contesta personalmente.',
     cal_prev:'← Anterior', cal_next:'Siguiente →',
     leg_sel:'Seleccionado', leg_stay:'Tu estancia', leg_occ:'Ocupado',
-    cal_instruction:'Selecciona primero la llegada, luego la salida.',
+    cal_instruction:'Pulsa la llegada y luego la salida, o escribe las fechas abajo.',
     lbl_arrive:'Llegada', lbl_depart:'Salida', cal_continue:'Escribir a Javi →',
     rules_eyebrow:'Información', rules_heading1:'La casa', rules_heading2:'y sus normas',
     r1t:'Check-in / Check-out', r1d:'Llegada desde las 16:00 · Salida antes de las 11:00',
@@ -780,7 +780,7 @@ const TRANSLATIONS = {
     r7t:'Silencio nocturno', r7d:'Respetar el descanso de los vecinos a partir de las 23:00',
     r8t:'Seguridad', r8d:'Cerrar siempre puertas y ventanas al salir de la villa',
     form_eyebrow:'Solo amigos y familia', form_heading1:'Cuéntanos', form_heading2:'cuándo venís',
-    form_dates_hint:'← Selecciona las fechas en el calendario de arriba',
+    form_dates_hint:'Elige las fechas aquí o en el calendario',
     f_name_label:'Tu nombre *', f_name_ph:'María García',
     f_pax_label:'Personas *', f_pax_opt0:'Selecciona...', f_pax_opt1:'1 persona',
     f_pax_opt2:'2 personas', f_pax_opt3:'3 personas', f_pax_opt4:'4 personas',
@@ -793,7 +793,7 @@ const TRANSLATIONS = {
     nights_one:'noche', nights_other:'noches',
     wa_hello:'Hola Javi! Me gustaría ir a Can Mares:\n\nNombre:', wa_arrive:'Llegada:',
     wa_depart:'Salida:', wa_nights:'Noches:', wa_persons:'Personas:', wa_tel:'Tel:', wa_msg:'Mensaje:',
-    alert_name:'Introduce tu nombre.', alert_pax:'Selecciona el número de personas.', alert_dates:'Selecciona las fechas en el calendario.'
+    alert_name:'Introduce tu nombre.', alert_pax:'Selecciona el número de personas.', alert_dates:'Elige las fechas de llegada y salida.', alert_occ:'Algunas de esas fechas ya están ocupadas. Elige otras.', alert_order:'La salida tiene que ser después de la llegada.'
   },
   en: {
     disclaimer:'Private, non-commercial website. Can Mares is a family home: it is not rented out, nothing is charged and no bookings are accepted. It is only shared with friends and family.', footer:'Private family home · Non-commercial · Not for rent', nav_fotos:'Photos', nav_disp:'Availability', nav_casa:'The house', nav_reservar:'Contact',
@@ -809,7 +809,7 @@ const TRANSLATIONS = {
     cal_body:'See which dates are free. Red dates are already taken. If you would like to come, write to Javi and he will reply personally.',
     cal_prev:'← Previous', cal_next:'Next →',
     leg_sel:'Selected', leg_stay:'Your stay', leg_occ:'Taken',
-    cal_instruction:'Select arrival first, then departure.',
+    cal_instruction:'Tap arrival, then departure — or type the dates below.',
     lbl_arrive:'Arrival', lbl_depart:'Departure', cal_continue:'Write to Javi →',
     rules_eyebrow:'Information', rules_heading1:'The house', rules_heading2:'rules',
     r1t:'Check-in / Check-out', r1d:'Arrival from 16:00 · Departure before 11:00',
@@ -821,7 +821,7 @@ const TRANSLATIONS = {
     r7t:'Quiet hours', r7d:'Respect neighbours from 23:00',
     r8t:'Security', r8d:'Always lock doors and windows when leaving',
     form_eyebrow:'Friends & family only', form_heading1:'Tell us', form_heading2:'when you\'re coming',
-    form_dates_hint:'← Select dates in the calendar above',
+    form_dates_hint:'Pick your dates here or in the calendar',
     f_name_label:'Your name *', f_name_ph:'John Smith',
     f_pax_label:'Guests *', f_pax_opt0:'Select...', f_pax_opt1:'1 guest',
     f_pax_opt2:'2 guests', f_pax_opt3:'3 guests', f_pax_opt4:'4 guests',
@@ -834,7 +834,7 @@ const TRANSLATIONS = {
     nights_one:'night', nights_other:'nights',
     wa_hello:'Hi Javi! I would like to come to Can Mares:\n\nName:', wa_arrive:'Arrival:',
     wa_depart:'Departure:', wa_nights:'Nights:', wa_persons:'Guests:', wa_tel:'Phone:', wa_msg:'Message:',
-    alert_name:'Please enter your name.', alert_pax:'Please select the number of guests.', alert_dates:'Please select dates in the calendar.'
+    alert_name:'Please enter your name.', alert_pax:'Please select the number of guests.', alert_dates:'Please choose arrival and departure dates.', alert_occ:'Some of those dates are already taken. Please choose others.', alert_order:'Departure must be after arrival.'
   },
   de: {
     disclaimer:'Private, nicht-kommerzielle Website. Can Mares ist ein Familienhaus: Es wird nicht vermietet, es wird nichts berechnet und es werden keine Buchungen angenommen. Es wird nur mit Freunden und Familie geteilt.', footer:'Privates Familienhaus · Nicht kommerziell · Keine Vermietung', nav_fotos:'Fotos', nav_disp:'Verfügbarkeit', nav_casa:'Das Haus', nav_reservar:'Kontakt',
@@ -850,7 +850,7 @@ const TRANSLATIONS = {
     cal_body:'Sehen Sie, welche Tage frei sind. Rote Tage sind bereits belegt. Wenn Sie kommen möchten, schreiben Sie Javi – er antwortet persönlich.',
     cal_prev:'← Zurück', cal_next:'Weiter →',
     leg_sel:'Ausgewählt', leg_stay:'Ihr Aufenthalt', leg_occ:'Belegt',
-    cal_instruction:'Zuerst Anreise, dann Abreise wählen.',
+    cal_instruction:'Erst Anreise, dann Abreise antippen – oder Daten unten eingeben.',
     lbl_arrive:'Anreise', lbl_depart:'Abreise', cal_continue:'Javi schreiben →',
     rules_eyebrow:'Information', rules_heading1:'Das Haus', rules_heading2:'und seine Regeln',
     r1t:'Check-in / Check-out', r1d:'Anreise ab 16:00 · Abreise vor 11:00',
@@ -862,7 +862,7 @@ const TRANSLATIONS = {
     r7t:'Nachtruhe', r7d:'Nachtruhe ab 23:00 Uhr einhalten',
     r8t:'Sicherheit', r8d:'Türen und Fenster beim Verlassen immer abschließen',
     form_eyebrow:'Nur Freunde & Familie', form_heading1:'Erzählen Sie uns,', form_heading2:'wann Sie kommen',
-    form_dates_hint:'← Wählen Sie Daten im Kalender oben',
+    form_dates_hint:'Daten hier oder im Kalender wählen',
     f_name_label:'Ihr Name *', f_name_ph:'Hans Müller',
     f_pax_label:'Personen *', f_pax_opt0:'Auswählen...', f_pax_opt1:'1 Person',
     f_pax_opt2:'2 Personen', f_pax_opt3:'3 Personen', f_pax_opt4:'4 Personen',
@@ -875,7 +875,7 @@ const TRANSLATIONS = {
     nights_one:'Nacht', nights_other:'Nächte',
     wa_hello:'Hallo Javi! Ich würde gerne nach Can Mares kommen:\n\nName:', wa_arrive:'Anreise:',
     wa_depart:'Abreise:', wa_nights:'Nächte:', wa_persons:'Personen:', wa_tel:'Tel:', wa_msg:'Nachricht:',
-    alert_name:'Bitte geben Sie Ihren Namen ein.', alert_pax:'Bitte wählen Sie die Personenzahl.', alert_dates:'Bitte wählen Sie Daten im Kalender.'
+    alert_name:'Bitte geben Sie Ihren Namen ein.', alert_pax:'Bitte wählen Sie die Personenzahl.', alert_dates:'Bitte An- und Abreisedatum wählen.', alert_occ:'Einige dieser Tage sind bereits belegt. Bitte andere wählen.', alert_order:'Die Abreise muss nach der Anreise liegen.'
   },
   fr: {
     disclaimer:'Site privé sans but commercial. Can Mares est une maison familiale : elle n\'est pas louée, rien n\'est facturé et aucune réservation n\'est acceptée. Elle est uniquement partagée avec les amis et la famille.', footer:'Maison familiale privée · Sans but commercial · Pas de location', nav_fotos:'Photos', nav_disp:'Disponibilité', nav_casa:'La maison', nav_reservar:'Contact',
@@ -891,7 +891,7 @@ const TRANSLATIONS = {
     cal_body:'Consultez les dates libres. Les dates en rouge sont déjà prises. Si vous souhaitez venir, écrivez à Javi, il vous répondra personnellement.',
     cal_prev:'← Précédent', cal_next:'Suivant →',
     leg_sel:'Sélectionné', leg_stay:'Votre séjour', leg_occ:'Occupé',
-    cal_instruction:'Sélectionnez d\'abord l\'arrivée, puis le départ.',
+    cal_instruction:'Touchez l\'arrivée puis le départ, ou saisissez les dates ci-dessous.',
     lbl_arrive:'Arrivée', lbl_depart:'Départ', cal_continue:'Écrire à Javi →',
     rules_eyebrow:'Information', rules_heading1:'La maison', rules_heading2:'et ses règles',
     r1t:'Check-in / Check-out', r1d:'Arrivée à partir de 16h00 · Départ avant 11h00',
@@ -903,7 +903,7 @@ const TRANSLATIONS = {
     r7t:'Silence nocturne', r7d:'Respecter le repos des voisins à partir de 23h00',
     r8t:'Sécurité', r8d:'Toujours fermer portes et fenêtres en partant',
     form_eyebrow:'Amis et famille uniquement', form_heading1:'Dites-nous', form_heading2:'quand vous venez',
-    form_dates_hint:'← Sélectionnez les dates dans le calendrier ci-dessus',
+    form_dates_hint:'Choisissez vos dates ici ou dans le calendrier',
     f_name_label:'Votre nom *', f_name_ph:'Marie Dupont',
     f_pax_label:'Personnes *', f_pax_opt0:'Sélectionner...', f_pax_opt1:'1 personne',
     f_pax_opt2:'2 personnes', f_pax_opt3:'3 personnes', f_pax_opt4:'4 personnes',
@@ -916,7 +916,7 @@ const TRANSLATIONS = {
     nights_one:'nuit', nights_other:'nuits',
     wa_hello:'Bonjour Javi ! J\'aimerais venir à Can Mares :\n\nNom :', wa_arrive:'Arrivée:',
     wa_depart:'Départ:', wa_nights:'Nuits:', wa_persons:'Personnes:', wa_tel:'Tél:', wa_msg:'Message:',
-    alert_name:'Veuillez entrer votre nom.', alert_pax:'Veuillez sélectionner le nombre de personnes.', alert_dates:'Veuillez sélectionner les dates dans le calendrier.'
+    alert_name:'Veuillez entrer votre nom.', alert_pax:'Veuillez sélectionner le nombre de personnes.', alert_dates:'Veuillez choisir les dates d\'arrivée et de départ.', alert_occ:'Certaines de ces dates sont déjà prises. Choisissez-en d\'autres.', alert_order:'Le départ doit être après l\'arrivée.'
   }
 };
 
@@ -956,10 +956,10 @@ const _origUpdateDates = updateDates;
 function updateDates() {
   const t = TRANSLATIONS[currentLang];
   const s = fmt(selS), e = fmt(selE);
-  document.getElementById('d-start').textContent = s;
-  document.getElementById('d-end').textContent = e;
-  document.getElementById('d-start2').textContent = s;
-  document.getElementById('d-end2').textContent = e;
+  const ks = selS ? toKey(selS) : '', ke = selE ? toKey(selE) : '';
+  const minK = toKey(today);
+  ['d-start','d-start2'].forEach(id => { const el = document.getElementById(id); el.value = ks; el.min = minK; });
+  ['d-end','d-end2'].forEach(id => { const el = document.getElementById(id); el.value = ke; el.min = ks || minK; });
   const nd = document.getElementById('nights-display');
   if (selS && selE) {
     const nights = Math.round((selE - selS) / (1000 * 60 * 60 * 24));
@@ -1002,6 +1002,7 @@ function submitReserva() {
   if (!name) { alert(t.alert_name); return; }
   if (!pax) { alert(t.alert_pax); return; }
   if (!selS || !selE) { alert(t.alert_dates); return; }
+  if (rangeHasOccupied(selS, selE)) { alert(t.alert_occ); return; }
   const tel = '';
   const msg = document.getElementById('f-msg').value.trim();
   const nights = Math.round((selE - selS) / (1000 * 60 * 60 * 24));
@@ -1012,8 +1013,36 @@ function submitReserva() {
   selS = null; selE = null; picking = 'start'; updateDates(); renderCal();
 }
 
+
+// ── DATE INPUTS (formulario + calendario sincronizados) ──
+function rangeHasOccupied(a, b) {
+  for (let d = new Date(a); d < b; d.setDate(d.getDate() + 1)) { if (occupied.has(toKey(d))) return true; }
+  return false;
+}
+function onDateInput(el) {
+  const t = TRANSLATIONS[currentLang];
+  const isStart = el.id.startsWith('d-start');
+  if (!el.value) { if (isStart) { selS = null; } selE = isStart ? selE : null; picking = 'start'; updateDates(); renderCal(); return; }
+  const [y, m, d] = el.value.split('-').map(Number);
+  const date = new Date(y, m - 1, d);
+  if (date < today) { updateDates(); return; }
+  if (isStart) {
+    selS = date;
+    if (selE && selE <= selS) selE = null;
+    picking = selE ? 'start' : 'end';
+  } else {
+    if (!selS) { alert(t.alert_dates); updateDates(); return; }
+    if (date <= selS) { alert(t.alert_order); updateDates(); return; }
+    selE = date; picking = 'start';
+  }
+  if (selS && occupied.has(toKey(selS))) { alert(t.alert_occ); selS = null; selE = null; }
+  else if (selS && selE && rangeHasOccupied(selS, selE)) { alert(t.alert_occ); selE = null; }
+  if (selS) { vy = selS.getFullYear(); vm = selS.getMonth(); }
+  updateDates(); renderCal();
+}
+
 // Initialize calendar with language support
-renderCal();
+renderCal(); updateDates();
 </script>
 </body>
 </html>
