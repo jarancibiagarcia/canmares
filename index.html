@@ -998,8 +998,8 @@ function renderCal() {
   }
 }
 
-// ── AVISO A JAVI POR EMAIL (FormSubmit) ──
-const JAVI_EMAIL = 'jarancibiagarcia@gmail.com';
+// ── AVISO A JAVI POR EMAIL (Web3Forms → jarancibiagarcia@gmail.com) ──
+const WEB3FORMS_KEY = '64efa76b-e4d8-45f3-b37d-08def3b4bb00';
 const LANG_NAMES = { es: 'Español', en: 'English', de: 'Deutsch', fr: 'Français' };
 let sending = false;
 
@@ -1020,14 +1020,15 @@ async function submitReserva() {
   const btn = document.querySelector('.form-submit'); const label = btn.textContent;
   sending = true; btn.disabled = true; btn.textContent = t.f_sending;
   let ok = false;
+  const ac = new AbortController(); const timer = setTimeout(() => ac.abort(), 20000);
   try {
-    const r = await fetch('https://formsubmit.co/ajax/' + JAVI_EMAIL, {
-      method: 'POST',
+    const r = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST', signal: ac.signal,
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
-        _subject: 'Can Mares - solicitud de ' + name + ' (' + fmt(selS) + ' - ' + fmt(selE) + ')',
-        _template: 'table',
-        _captcha: 'false',
+        access_key: WEB3FORMS_KEY,
+        subject: 'Can Mares - solicitud de ' + name + ' (' + fmt(selS) + ' - ' + fmt(selE) + ')',
+        from_name: 'Web Can Mares',
         Nombre: name,
         Contacto: tel,
         Llegada: fmt(selS),
@@ -1038,8 +1039,10 @@ async function submitReserva() {
         'Idioma web': LANG_NAMES[currentLang] || currentLang
       })
     });
-    ok = r.ok;
+    const j = await r.json().catch(() => ({}));
+    ok = r.ok && j.success !== false;
   } catch (e) { ok = false; }
+  clearTimeout(timer);
   sending = false; btn.disabled = false; btn.textContent = label;
   if (!ok) { alert(t.alert_fail); return; }
   document.getElementById('success-msg').style.display = 'block';
