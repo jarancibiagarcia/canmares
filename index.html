@@ -585,6 +585,10 @@ footer {
       </div>
     </div>
     <div class="form-row">
+      <label class="form-label" data-i18n="f_tel_label">Tu WhatsApp o teléfono *</label>
+      <input class="form-input" type="tel" id="f-tel" placeholder="+34 600 000 000" autocomplete="tel">
+    </div>
+    <div class="form-row">
       <label class="form-label" data-i18n="f_msg_label">Mensaje para Javi</label>
       <textarea class="form-textarea" id="f-msg" placeholder="¿Es para una ocasión especial? ¿Algo que necesitéis saber?" data-i18n-ph="f_msg_ph"></textarea>
     </div>
@@ -785,7 +789,7 @@ const TRANSLATIONS = {
     f_pax_label:'Personas *', f_pax_opt0:'Selecciona...', f_pax_opt1:'1 persona',
     f_pax_opt2:'2 personas', f_pax_opt3:'3 personas', f_pax_opt4:'4 personas',
     f_pax_opt5:'5 personas', f_pax_opt6:'6 personas', f_pax_opt7:'7 personas', f_pax_opt8:'8 personas',
-    f_tel_label:'WhatsApp o teléfono',
+    f_tel_label:'Tu WhatsApp o teléfono *', alert_tel:'Pon tu WhatsApp o teléfono para que Javi pueda contestarte.', alert_fail:'No se ha podido enviar. Inténtalo de nuevo en un momento.', f_sending:'Enviando…',
     f_msg_label:'Mensaje para Javi', f_msg_ph:'¿Es para una ocasión especial? ¿Algo que necesitéis saber?',
     f_submit:'Enviar mensaje a Javi →',
     f_success:'✓ Mensaje enviado. Javi te contestará lo antes posible.',
@@ -826,7 +830,7 @@ const TRANSLATIONS = {
     f_pax_label:'Guests *', f_pax_opt0:'Select...', f_pax_opt1:'1 guest',
     f_pax_opt2:'2 guests', f_pax_opt3:'3 guests', f_pax_opt4:'4 guests',
     f_pax_opt5:'5 guests', f_pax_opt6:'6 guests', f_pax_opt7:'7 guests', f_pax_opt8:'8 guests',
-    f_tel_label:'WhatsApp or phone',
+    f_tel_label:'Your WhatsApp or phone *', alert_tel:'Please add your WhatsApp or phone so Javi can reply.', alert_fail:'It could not be sent. Please try again in a moment.', f_sending:'Sending…',
     f_msg_label:'Message for Javi', f_msg_ph:'Is it a special occasion? Anything we should know?',
     f_submit:'Send message to Javi →',
     f_success:'✓ Message sent. Javi will reply as soon as possible.',
@@ -867,7 +871,7 @@ const TRANSLATIONS = {
     f_pax_label:'Personen *', f_pax_opt0:'Auswählen...', f_pax_opt1:'1 Person',
     f_pax_opt2:'2 Personen', f_pax_opt3:'3 Personen', f_pax_opt4:'4 Personen',
     f_pax_opt5:'5 Personen', f_pax_opt6:'6 Personen', f_pax_opt7:'7 Personen', f_pax_opt8:'8 Personen',
-    f_tel_label:'WhatsApp oder Telefon',
+    f_tel_label:'Ihr WhatsApp oder Telefon *', alert_tel:'Bitte geben Sie Ihr WhatsApp oder Telefon an, damit Javi antworten kann.', alert_fail:'Senden fehlgeschlagen. Bitte gleich noch einmal versuchen.', f_sending:'Wird gesendet…',
     f_msg_label:'Nachricht an Javi', f_msg_ph:'Ist es ein besonderer Anlass? Etwas, das wir wissen sollten?',
     f_submit:'Nachricht an Javi senden →',
     f_success:'✓ Nachricht gesendet. Javi antwortet so bald wie möglich.',
@@ -908,7 +912,7 @@ const TRANSLATIONS = {
     f_pax_label:'Personnes *', f_pax_opt0:'Sélectionner...', f_pax_opt1:'1 personne',
     f_pax_opt2:'2 personnes', f_pax_opt3:'3 personnes', f_pax_opt4:'4 personnes',
     f_pax_opt5:'5 personnes', f_pax_opt6:'6 personnes', f_pax_opt7:'7 personnes', f_pax_opt8:'8 personnes',
-    f_tel_label:'WhatsApp ou téléphone',
+    f_tel_label:'Votre WhatsApp ou téléphone *', alert_tel:'Indiquez votre WhatsApp ou téléphone pour que Javi puisse vous répondre.', alert_fail:'L\'envoi a échoué. Réessayez dans un instant.', f_sending:'Envoi…',
     f_msg_label:'Message pour Javi', f_msg_ph:'C\'est une occasion spéciale? Quelque chose à savoir?',
     f_submit:'Envoyer un message à Javi →',
     f_success:'✓ Message envoyé. Javi vous répondra dès que possible.',
@@ -994,22 +998,44 @@ function renderCal() {
   }
 }
 
-// Override submitReserva to use current language translations
-function submitReserva() {
+// ── AVISO A JAVI POR WHATSAPP (CallMeBot) ──
+// Pega aquí la apikey que te manda CallMeBot por WhatsApp. Sin apikey, el formulario abre WhatsApp como antes.
+const JAVI_PHONE = '34608895014';
+const CALLMEBOT_APIKEY = '';
+const LANG_NAMES = { es: 'Español', en: 'English', de: 'Deutsch', fr: 'Français' };
+let sending = false;
+
+async function submitReserva() {
+  if (sending) return;
   const t = TRANSLATIONS[currentLang];
   const name = document.getElementById('f-name').value.trim();
   const pax = document.getElementById('f-pax').value;
+  const tel = document.getElementById('f-tel').value.trim();
   if (!name) { alert(t.alert_name); return; }
   if (!pax) { alert(t.alert_pax); return; }
   if (!selS || !selE) { alert(t.alert_dates); return; }
   if (rangeHasOccupied(selS, selE)) { alert(t.alert_occ); return; }
-  const tel = '';
+  if (!tel || tel.replace(/\D/g, '').length < 6) { alert(t.alert_tel); return; }
   const msg = document.getElementById('f-msg').value.trim();
   const nights = Math.round((selE - selS) / (1000 * 60 * 60 * 24));
-  const txt = `${t.wa_hello} ${name}\n${t.wa_arrive} ${fmt(selS)}\n${t.wa_depart} ${fmt(selE)}\n${t.wa_nights} ${nights}\n${t.wa_persons} ${pax}${tel ? '\n' + t.wa_tel + ' ' + tel : ''}${msg ? '\n' + t.wa_msg + ' ' + msg : ''}`;
-  window.open('https://wa.me/34608895014?text=' + encodeURIComponent(txt), '_blank');
+  const paxN = (pax.match(/\d+/) || [pax])[0];
+
+  if (CALLMEBOT_APIKEY) {
+    const info = `*Can Mares - nueva solicitud*\nNombre: ${name}\nContacto: ${tel}\nLlegada: ${fmt(selS)}\nSalida: ${fmt(selE)} (${nights} noches)\nPersonas: ${paxN}${msg ? '\nMensaje: ' + msg : ''}\nIdioma web: ${LANG_NAMES[currentLang] || currentLang}`;
+    const btn = document.querySelector('.form-submit'); const label = btn.textContent;
+    sending = true; btn.disabled = true; btn.textContent = t.f_sending;
+    try {
+      await fetch('https://api.callmebot.com/whatsapp.php?phone=' + JAVI_PHONE + '&apikey=' + CALLMEBOT_APIKEY + '&text=' + encodeURIComponent(info), { mode: 'no-cors' });
+    } catch (e) {
+      alert(t.alert_fail); sending = false; btn.disabled = false; btn.textContent = label; return;
+    }
+    sending = false; btn.disabled = false; btn.textContent = label;
+  } else {
+    const txt = `${t.wa_hello} ${name}\n${t.wa_arrive} ${fmt(selS)}\n${t.wa_depart} ${fmt(selE)}\n${t.wa_nights} ${nights}\n${t.wa_persons} ${pax}\n${t.wa_tel} ${tel}${msg ? '\n' + t.wa_msg + ' ' + msg : ''}`;
+    window.open('https://wa.me/' + JAVI_PHONE + '?text=' + encodeURIComponent(txt), '_blank');
+  }
   document.getElementById('success-msg').style.display = 'block';
-  ['f-name', 'f-pax', 'f-msg'].forEach(id => document.getElementById(id).value = '');
+  ['f-name', 'f-pax', 'f-tel', 'f-msg'].forEach(id => document.getElementById(id).value = '');
   selS = null; selE = null; picking = 'start'; updateDates(); renderCal();
 }
 
