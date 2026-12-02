@@ -1006,7 +1006,7 @@ function submitReserva() {
   const msg = document.getElementById('f-msg').value.trim();
   const nights = Math.round((selE - selS) / (1000 * 60 * 60 * 24));
   const txt = `${t.wa_hello} ${name}\n${t.wa_arrive} ${fmt(selS)}\n${t.wa_depart} ${fmt(selE)}\n${t.wa_nights} ${nights}\n${t.wa_persons} ${pax}${tel ? '\n' + t.wa_tel + ' ' + tel : ''}${msg ? '\n' + t.wa_msg + ' ' + msg : ''}`;
-  window.open('https://wa.me/34600000000?text=' + encodeURIComponent(txt), '_blank');
+  window.open('https://wa.me/34608895014?text=' + encodeURIComponent(txt), '_blank');
   document.getElementById('success-msg').style.display = 'block';
   ['f-name', 'f-pax', 'f-msg'].forEach(id => document.getElementById(id).value = '');
   selS = null; selE = null; picking = 'start'; updateDates(); renderCal();
