@@ -998,10 +998,8 @@ function renderCal() {
   }
 }
 
-// ── AVISO A JAVI POR WHATSAPP (CallMeBot) ──
-// Pega aquí la apikey que te manda CallMeBot por WhatsApp. Sin apikey, el formulario abre WhatsApp como antes.
-const JAVI_PHONE = '34608895014';
-const CALLMEBOT_APIKEY = '';
+// ── AVISO A JAVI POR EMAIL (FormSubmit) ──
+const JAVI_EMAIL = 'jarancibiagarcia@gmail.com';
 const LANG_NAMES = { es: 'Español', en: 'English', de: 'Deutsch', fr: 'Français' };
 let sending = false;
 
@@ -1019,21 +1017,31 @@ async function submitReserva() {
   const msg = document.getElementById('f-msg').value.trim();
   const nights = Math.round((selE - selS) / (1000 * 60 * 60 * 24));
   const paxN = (pax.match(/\d+/) || [pax])[0];
-
-  if (CALLMEBOT_APIKEY) {
-    const info = `*Can Mares - nueva solicitud*\nNombre: ${name}\nContacto: ${tel}\nLlegada: ${fmt(selS)}\nSalida: ${fmt(selE)} (${nights} noches)\nPersonas: ${paxN}${msg ? '\nMensaje: ' + msg : ''}\nIdioma web: ${LANG_NAMES[currentLang] || currentLang}`;
-    const btn = document.querySelector('.form-submit'); const label = btn.textContent;
-    sending = true; btn.disabled = true; btn.textContent = t.f_sending;
-    try {
-      await fetch('https://api.callmebot.com/whatsapp.php?phone=' + JAVI_PHONE + '&apikey=' + CALLMEBOT_APIKEY + '&text=' + encodeURIComponent(info), { mode: 'no-cors' });
-    } catch (e) {
-      alert(t.alert_fail); sending = false; btn.disabled = false; btn.textContent = label; return;
-    }
-    sending = false; btn.disabled = false; btn.textContent = label;
-  } else {
-    const txt = `${t.wa_hello} ${name}\n${t.wa_arrive} ${fmt(selS)}\n${t.wa_depart} ${fmt(selE)}\n${t.wa_nights} ${nights}\n${t.wa_persons} ${pax}\n${t.wa_tel} ${tel}${msg ? '\n' + t.wa_msg + ' ' + msg : ''}`;
-    window.open('https://wa.me/' + JAVI_PHONE + '?text=' + encodeURIComponent(txt), '_blank');
-  }
+  const btn = document.querySelector('.form-submit'); const label = btn.textContent;
+  sending = true; btn.disabled = true; btn.textContent = t.f_sending;
+  let ok = false;
+  try {
+    const r = await fetch('https://formsubmit.co/ajax/' + JAVI_EMAIL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: 'Can Mares - solicitud de ' + name + ' (' + fmt(selS) + ' - ' + fmt(selE) + ')',
+        _template: 'table',
+        _captcha: 'false',
+        Nombre: name,
+        Contacto: tel,
+        Llegada: fmt(selS),
+        Salida: fmt(selE),
+        Noches: String(nights),
+        Personas: paxN,
+        Mensaje: msg || '-',
+        'Idioma web': LANG_NAMES[currentLang] || currentLang
+      })
+    });
+    ok = r.ok;
+  } catch (e) { ok = false; }
+  sending = false; btn.disabled = false; btn.textContent = label;
+  if (!ok) { alert(t.alert_fail); return; }
   document.getElementById('success-msg').style.display = 'block';
   ['f-name', 'f-pax', 'f-tel', 'f-msg'].forEach(id => document.getElementById(id).value = '');
   selS = null; selE = null; picking = 'start'; updateDates(); renderCal();
